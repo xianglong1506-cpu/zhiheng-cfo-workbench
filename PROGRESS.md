@@ -63,7 +63,7 @@
 
 ## 5. 还没解决的问题、已知的坑和注意事项
 
-1. **GitHub 远程仓库尚未配置**：当前目录此前未初始化 Git 仓库，也未绑定 `origin` 远程仓库地址（待用户提供远程仓库 URL 后推送）。
+1. **GitHub 远程仓库已绑定并推送**：私人仓库为 `git@github.com:xianglong1506-cpu/zhiheng-cfo-workbench.git`（`main` 分支）。
 2. **运行期数据目录不可提交**：`data/` 目录下的 `workbench.sqlite`、`workbench-masked.sqlite`、WAL/SHM、快照及日志属运行期数据，已通过 `.gitignore` 排除。
 3. **已知代码坑点（已修复，后续修改须注意避坑）**：
    - `tests/verify_all.mjs` 对 `2026-03` 集团合并资产断言依赖 `9438`（吉利百矿本部）的 `2026-03` 数据（`included=1`），修改种子数据后须同步跑全量校验。
