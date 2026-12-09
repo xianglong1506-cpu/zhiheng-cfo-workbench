@@ -1,0 +1,13 @@
+{
+  "name": "zhiheng-group-cfo-workbench",
+  "version": "7.0.0",
+  "description": "智衡·集团财务总监工作台（77人内网协同 + 双SQLite物理脱敏 + 多ERP实务版）",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "verify": "node tests/verify_all.mjs"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

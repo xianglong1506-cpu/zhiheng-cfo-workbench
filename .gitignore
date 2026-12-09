@@ -1,0 +1,17 @@
+node_modules/
+data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.log
+*.pid
+.DS_Store
+dist/
+build/
+.next/
+.cache/
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+cfo-workbench-src.zip
+cfo-workbench-src/

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智衡·集团财务总监工作台</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- 登录墙（强制工号+密码，绝不预填密码） -->
+  <div id="loginWall" class="login-wall hidden">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-mark">ZH</div>
+        <div>
+          <h1>智衡·集团财务总监工作台</h1>
+          <p class="muted">77 人内网协同 · 双 SQLite 物理脱敏 · 确定性财务核算引擎</p>
+        </div>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <label class="field">
+          <span>员工工号</span>
+          <input id="loginEmpId" type="text" placeholder="请输入工号（如 10001）" autocomplete="username" required />
+        </label>
+        <label class="field">
+          <span>登录密码</span>
+          <input id="loginPassword" type="password" placeholder="请输入密码" autocomplete="current-password" required />
+        </label>
+        <div id="loginError" class="alert-inline error hidden"></div>
+        <button type="submit" class="btn btn-primary btn-full">安全登录工作台</button>
+      </form>
+
+      <div id="demoQuickBox" class="demo-quick hidden">
+        <div class="demo-title">试运行角色快速切换入口（DEMO_MODE=1）</div>
+        <div id="demoQuickBtns" class="demo-btn-grid"></div>
+        <div class="demo-hint">演示账号统一测试密码：<code>Zhiheng@2026</code> · 生产环境设 <code>DEMO_MODE=0</code> 即隐藏本栏</div>
+      </div>
+
+      <div class="login-footer">
+        <span>本地计算不上传明文</span>
+        <span id="lanUrlHint"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 工作台主壳 -->
+  <div id="appShell" class="app-shell hidden">
+    <!-- 52px 深海藏青全局顶栏 -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-mark sm">ZH</div>
+        <div class="brand-title">智衡·集团财务总监工作台</div>
+        <div class="topbar-selectors">
+          <select id="globalBookSelect" class="top-select" title="切换当前核算账套"></select>
+          <select id="globalPeriodSelect" class="top-select" title="切换会计期间"></select>
+          <select id="globalStateSelect" class="top-select state-select" title="切换三态降噪模式">
+            <option value="mid">月中（屏蔽计提误报）</option>
+            <option value="preclose">结账前（11项收归清单）</option>
+            <option value="closed">已结账（55条全量风控）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <span class="sec-badge">内网私有化</span>
+        <span class="sec-badge">双库物理脱敏</span>
+        <span class="sec-badge" id="stressIndicator">77人协同底座</span>
+        <button id="btnPresentation" class="btn btn-ghost-light btn-xs" title="全屏高对比度投屏演示">演示模式</button>
+        <div class="user-chip" id="userChip">
+          <span id="userNameText">-</span>
+          <span class="role-tag" id="userRoleText">-</span>
+        </div>
+        <button id="btnLogout" class="btn btn-ghost-light btn-xs">退出</button>
+      </div>
+    </header>
+
+    <div class="workspace-body">
+      <!-- 216px 极淡灰白分组导航 -->
+      <aside class="sidebar">
+        <div class="nav-group">
+          <div class="nav-group-label">看数据</div>
+          <button class="nav-item active" data-page="home">账套首页与总览</button>
+          <button class="nav-item" data-page="dashboard">经营看板（6视图）</button>
+          <button class="nav-item" data-page="statements">财务报表与四级穿透</button>
+          <button class="nav-item" data-page="journal">序时账检索与整张凭证</button>
+          <button class="nav-item" data-page="consol">集团通查与合并报表</button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">风险与汇报</div>
+          <button class="nav-item" data-page="alerts">预警中心（55条×三态） <span id="navAlertBadge" class="nav-badge hidden">0</span></button>
+          <button class="nav-item" data-page="ai">AI双库脱敏与离线还原</button>
+          <button class="nav-item" data-page="report">报告导出（.docx标签）</button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">数据与治理</div>
+          <button class="nav-item" data-page="import">多ERP数据导入与门禁</button>
+          <button class="nav-item" data-page="team">77人权限与审计日志</button>
+          <button class="nav-item" data-page="openapi">OpenAPI联调模拟器</button>
+          <button class="nav-item" data-page="settings">系统设置与压测沙箱</button>
+          <button class="nav-item" data-page="feedback">情况记录与需求反馈</button>
+        </div>
+      </aside>
+
+      <!-- 主画布 -->
+      <main id="mainCanvas" class="main-canvas"></main>
+    </div>
+  </div>
+
+  <!-- 右侧滑出式 L1 -> L4 穿透抽屉 -->
+  <div id="drillOverlay" class="drawer-overlay hidden">
+    <aside class="drill-drawer">
+      <div class="drawer-header">
+        <div>
+          <div class="drawer-title" id="drillTitle">明细穿透</div>
+          <div class="breadcrumb" id="drillBreadcrumb"></div>
+        </div>
+        <div class="drawer-actions">
+          <button id="btnDrillCsv" class="btn btn-default btn-xs">导出本层 CSV</button>
+          <button id="btnCloseDrill" class="btn btn-default btn-xs">关闭</button>
+        </div>
+      </div>
+      <div id="drillCheckBar" class="reconcile-bar pass"></div>
+      <div id="drillBody" class="drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- 通用模态框 -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">操作</h3>
+        <button id="btnCloseModal" class="btn btn-default btn-xs">关闭</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toastBox" class="toast-box"></div>
+
+  <script src="/charts.js"></script>
+  <script src="/bi-grid.js"></script>
+  <script src="/views.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
